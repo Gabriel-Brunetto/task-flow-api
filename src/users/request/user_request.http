@@ -1,0 +1,25 @@
+### Register a new user
+POST http://localhost:3000/users
+content-type: application/json
+
+{
+    "name": "Gabriel Brunetto",
+    "email": "gabibq@yahoo.com.br",
+    "password": "Gabi@1911"
+}
+
+### Register a new user
+GET http://localhost:3000/users/7946d6c3-42da-4e84-ae56-4a84fec2b002
+
+### Update a user
+PATCH http://localhost:3000/users/0910ae07-779d-4af5-addc-c79674d3a61b	
+content-type: application/json
+
+{
+    "name": "Gabriel Brunetto",
+    "email": "gabibq@yahoo.com.br",
+    "password": "Gabi@1911"
+}
+
+### Delete a new user
+DELETE http://localhost:3000/users/7946d6c3-42da-4e84-ae56-4a84fec2b002
