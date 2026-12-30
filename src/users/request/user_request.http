@@ -1,5 +1,5 @@
 ### Register a new user
-POST http://localhost:3000/users
+POST http://localhost:3000/users/signup
 content-type: application/json
 
 {
@@ -22,4 +22,4 @@ content-type: application/json
 }
 
 ### Delete a new user
-DELETE http://localhost:3000/users/7946d6c3-42da-4e84-ae56-4a84fec2b002
+DELETE http://localhost:3000/users/0910ae07-779d-4af5-addc-c79674d3a61b

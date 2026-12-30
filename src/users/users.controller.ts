@@ -2,17 +2,19 @@ import { Controller, Post, Body, Get, Param, Patch, Delete } from '@nestjs/commo
 import { UsersService } from './users.service';
 import { CreateUserDTO } from './dto/create-user.dto';
 import { UpdateUserDTO } from './dto/update-user.dto';
+import { AuthService } from '../auth/auth.service';
 
 @Controller('users')
 export class UsersController {
 
     constructor(
-        private userService: UsersService
+        private userService: UsersService,
+        private authService: AuthService
     ){}
 
-    @Post()
+    @Post('/signup')
     async register(@Body() body: CreateUserDTO){
-        return this.userService.register(body.name, body.email, body.password)
+        return this.authService.signup(body.name, body.email, body.password)
     }
 
     @Get('/:id')

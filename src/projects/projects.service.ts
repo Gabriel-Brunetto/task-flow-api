@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
+import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Project } from './entities/project.entity';
@@ -29,5 +29,25 @@ export class ProjectsService {
             throw new InternalServerErrorException('Algo deu errado, confira os campos e tente novamente')
         }
     }
+
+    async getById( id: string){
+        const project = await this.repo.findOne({
+            where:{id}
+        })
+
+        if(!project){
+            throw new NotFoundException("Projeto nao encontrado")
+        }
+
+        return project
+
+    }
+
+
+    async delete( id:string){
+        const project = await this.getById(id)
+        return await this.repo.delete(project)
+    }
+
 
 }

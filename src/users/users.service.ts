@@ -36,6 +36,15 @@ export class UsersService {
 
     }
 
+    async getByEmail( email: string){
+        const user = await this.repo.find({where:{email}})
+        if(!user){
+            throw new NotFoundException("Email nao existe")
+        }
+
+        return user
+    }
+
     //update a user with id and body object
     async update(id: string, attrs: Partial<User>) {
         const user = await this.getById(id)

@@ -6,3 +6,6 @@ content-type: application/json
     "creation_date": "30/12/2026",
     "userId": "0910ae07-779d-4af5-addc-c79674d3a61b"
 }
+
+### Delete project
+DELETE http://localhost:3000/projects/c6be40f9-1a00-428c-8ab6-9cac8c1a048e
