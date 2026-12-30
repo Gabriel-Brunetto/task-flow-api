@@ -1,0 +1,8 @@
+POST http://localhost:3000/projects
+content-type: application/json
+
+{
+    "name": "Project 1",
+    "creation_date": "30/12/2026",
+    "userId": "0910ae07-779d-4af5-addc-c79674d3a61b"
+}
